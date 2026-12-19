@@ -113,6 +113,69 @@ input[type=range]{width:100%;accent-color:var(--acc,var(--ink))}
 .sk{background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sh 1s linear infinite;aspect-ratio:4/5}
 @keyframes sh{to{background-position:-200% 0}}
 footer{border-top:1px solid var(--line);text-align:center;padding:22px;color:var(--mut);font-size:13px}
+
+/* PFF QUIET LUXURY EDITORIAL REDESIGN */
+:root{
+  --bg:#f6f3ed;--card:#eee9df;--ink:#29251f;--mut:#82796d;--line:#ded7cb;
+  --btn:#29251f;--btnt:#f6f3ed;--serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);font-size:15px;letter-spacing:.015em}
+header{padding:17px clamp(18px,5vw,72px);gap:12px 28px;background:rgba(246,243,237,.96);backdrop-filter:blur(12px);border-color:#e5ded2}
+.logo{font-size:34px;letter-spacing:.19em}
+nav{gap:4px clamp(12px,2.1vw,30px);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:#746b60;padding:9px 0}
+main{max-width:1280px;padding:38px clamp(18px,5vw,72px) 88px}
+.btn{padding:15px 29px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.btn:hover{box-shadow:0 8px 22px rgba(41,37,31,.10)}
+.welcome{min-height:690px;min-height:78svh;align-items:flex-start;justify-content:center;text-align:left;padding:clamp(48px,9vw,130px) clamp(8px,5vw,70px);gap:17px}
+.welcome .b,.welcome .ring,.welcome .mq{display:none}
+.big{font-size:clamp(82px,17vw,190px);letter-spacing:.14em;color:#302b24;margin-left:-.045em}
+.big span{animation:none}
+.full{font-size:10px;letter-spacing:.42em;color:#82796d;margin:5px 0 15px}
+.welcome h1{font-size:clamp(44px,7vw,82px);max-width:720px;line-height:.94;letter-spacing:-.025em;margin:0}
+.welcome p{font:italic 23px/1.4 var(--serif);color:#82796d;margin:4px 0 15px}
+.welcome .btn{margin-top:8px}
+.title{font-size:clamp(38px,6vw,66px);letter-spacing:.015em;margin-bottom:30px}
+.rows{border-top:1px solid var(--line)}
+.row{padding:18px 14px;background:none!important;border-color:var(--line);transition:padding .3s,opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.row:hover,.row:focus-visible{padding-left:25px;background:#eee9df!important}
+.row .th{width:72px;height:84px;background:#e8e1d5}
+.row .nm{font-size:clamp(27px,4vw,43px)}
+.row small{font-size:12px;letter-spacing:.04em}
+.ar{font-family:var(--serif);font-size:27px}
+.hero{padding:clamp(35px,6vw,75px);margin-bottom:34px;min-height:230px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(115deg,#e9e3d8,#d9d2c5)!important}
+.hero h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.02em}
+.hero p{font-size:22px;max-width:520px;color:#5f574c}
+.mqh{font-size:clamp(65px,10vw,120px);opacity:.09}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 26px}}
+.img{background:#e9e4da!important;aspect-ratio:4/5}
+.img svg{width:55%;filter:drop-shadow(0 12px 12px rgba(35,30,24,.10))}
+.pc h3{font:500 14px/1.4 var(--sans);letter-spacing:.035em;margin-top:13px}
+.meta{font-size:12px;letter-spacing:.04em;margin-top:5px}
+.meta b{font-weight:500}
+.pd{gap:34px}
+.pd .img{background:#e9e4da!important}
+.pd h1{font-size:clamp(38px,5vw,58px)}
+.pd p{color:var(--mut);line-height:1.8;max-width:46ch}
+.opt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 10px}
+.chip{font-size:12px;border-color:#d5cdbf}
+.chip.on{background:var(--ink);color:var(--bg)}
+.line{border-color:var(--line)}
+.empty{color:var(--mut)}
+.empty h2{font-size:42px}
+.txt{font-size:24px;line-height:1.6}
+.form input,.form textarea{border-color:var(--line);background:#fbf9f5;padding:15px;font-size:14px}
+footer{padding:30px 18px;border-color:var(--line);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:600px){
+ header{padding:12px 16px}.logo{font-size:29px}nav{width:100%;justify-content:space-between;gap:4px 10px;font-size:9px}
+ main{padding:25px 17px 65px}.welcome{min-height:68svh;padding:55px 8px}.big{font-size:clamp(78px,24vw,130px)}
+ .welcome h1{font-size:clamp(43px,12vw,64px)}.welcome p{font-size:20px}
+ .grid{gap:27px 12px}.row{padding:14px 8px}.row .th{width:58px;height:70px}
+ .hero{padding:32px 22px;min-height:205px}.pd{gap:24px}
+}
+
 </style>
 </head>
 <body>
