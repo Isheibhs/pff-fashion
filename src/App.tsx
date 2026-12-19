@@ -23,12 +23,14 @@ import { QuickViewModal } from './components/product/QuickViewModal';
 import { BrandStorySection } from './components/sections/BrandStorySection';
 import { NewsletterBand } from './components/sections/NewsletterBand';
 import { InfoModal } from './components/modals/InfoModal';
+import { LegalPage, LegalRoute } from './components/sections/LegalPage';
 import { ToastStack } from './components/ui/ToastStack';
 import { EDITORIAL_EASE, EXIT_EASE } from './components/motion/MotionPrimitives';
 
 const STORAGE_KEY = 'pff_fashion_bag_v1';
 
-const ROUTE_LIST: ViewRoute[] = ['home', 'new-arrivals', 'men', 'women', 'collections', 'about'];
+const ROUTE_LIST: ViewRoute[] = ['home', 'new-arrivals', 'men', 'women', 'collections', 'about', 'privacy', 'terms', 'cookies', 'refunds'];
+const LEGAL_ROUTES: LegalRoute[] = ['privacy', 'terms', 'cookies', 'refunds'];
 
 function readInitialRoute(): ViewRoute {
   const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -71,7 +73,13 @@ export default function App() {
   }, [cartItems]);
 
   useEffect(() => {
-    const onHashChange = () => setActiveRoute(readInitialRoute());
+    const onHashChange = () => {
+      const route = window.location.hash.slice(1) as ViewRoute;
+      if (ROUTE_LIST.includes(route)) {
+        setActiveRoute(route);
+        window.scrollTo({ top: 0 });
+      }
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -209,7 +217,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh flex flex-col bg-[#F8F6F1] text-[#111110]">
+      <div className="min-h-dvh flex flex-col site-shell text-[#111110]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-[#111110] focus:text-[#F8F6F1] focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.18em]"
@@ -231,7 +239,9 @@ export default function App() {
         />
 
         <main id="main-content" className="flex-1">
-          <AnimatePresence mode="wait">
+          {LEGAL_ROUTES.includes(activeRoute as LegalRoute) ? (
+            <LegalPage route={activeRoute as LegalRoute} />
+          ) : <AnimatePresence mode="wait">
             {activeRoute === 'home' && (
               <motion.div
                 key="view-home"
@@ -382,7 +392,7 @@ export default function App() {
                 <NewsletterBand />
               </motion.div>
             )}
-          </AnimatePresence>
+          </AnimatePresence>}
         </main>
 
         <Footer onNavigate={handleNavigate} onOpenInfo={setInfoModal} />

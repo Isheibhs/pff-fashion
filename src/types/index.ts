@@ -21,7 +21,11 @@ export type ViewRoute =
   | 'men'
   | 'women'
   | 'collections'
-  | 'about';
+  | 'about'
+  | 'privacy'
+  | 'terms'
+  | 'cookies'
+  | 'refunds';
 
 export type SortOption = 'featured' | 'newest' | 'price-asc' | 'price-desc';
 

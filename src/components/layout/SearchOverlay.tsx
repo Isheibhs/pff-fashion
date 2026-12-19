@@ -4,6 +4,7 @@ import { Search, X, ArrowUpRight } from 'lucide-react';
 import { Product } from '../../types';
 import { PRODUCTS } from '../../data/catalog';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
+import { useDialogKeyboard } from '../ui/useDialogKeyboard';
 
 interface SearchOverlayProps {
   open: boolean;
@@ -14,6 +15,7 @@ interface SearchOverlayProps {
 const SUGGESTED_QUERIES = ['Cashmere', 'Overcoat', 'Blazer', 'Trench', 'Ivory', 'Trousers', 'Obsidian'];
 
 export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayProps) {
+  const dialogRef = useDialogKeyboard(open);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -41,7 +43,6 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
         p.subtitle,
         p.category,
         p.gender,
-        p.composition,
         p.collections.join(' '),
         p.colors.map((c) => c.name).join(' '),
       ]
@@ -55,6 +56,7 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
     <AnimatePresence>
       {open && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[75]"
           role="dialog"
           aria-modal="true"

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, Plus, Minus, Trash2, Info } from 'lucide-react';
 import { CartItem } from '../../types';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
+import { useDialogKeyboard } from '../ui/useDialogKeyboard';
 
 interface CartDrawerProps {
   open: boolean;
@@ -23,6 +24,7 @@ export function CartDrawer({
   onClear,
   onContinueShopping,
 }: CartDrawerProps) {
+  const dialogRef = useDialogKeyboard(open);
   const [showDemoSummary, setShowDemoSummary] = useState(false);
 
   useEffect(() => {
@@ -43,14 +45,12 @@ export function CartDrawer({
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const freeShippingThreshold = 350;
-  const remaining = Math.max(0, freeShippingThreshold - subtotal);
-  const shippingProgress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
 
   return (
     <AnimatePresence>
       {open && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[75]"
           role="dialog"
           aria-modal="true"
@@ -95,27 +95,11 @@ export function CartDrawer({
               </button>
             </div>
 
-            {/* Complimentary Shipping Indicator */}
             {items.length > 0 && (
               <div className="px-6 py-3.5 bg-[#EFECE5] border-b border-[#E2DDD3]">
                 <p className="text-[11px] tracking-[0.04em] text-[#4A4742]">
-                  {remaining === 0 ? (
-                    <span>Complimentary international courier delivery unlocked (preview policy).</span>
-                  ) : (
-                    <span>
-                      Add <strong className="font-medium tabular-nums">${remaining.toLocaleString()}</strong> more for complimentary courier preview.
-                    </span>
-                  )}
+                  Demo bag only. No order or payment will be created.
                 </p>
-                <div className="mt-2 h-[2px] w-full bg-[#D8D0C3] overflow-hidden">
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: shippingProgress / 100 }}
-                    transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-                    style={{ transformOrigin: 'left center' }}
-                    className="h-full bg-[#111110]"
-                  />
-                </div>
               </div>
             )}
 
@@ -229,8 +213,8 @@ export function CartDrawer({
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-[#625E57] text-[12px]">
-                    <span>Estimated Shipping</span>
-                    <span>{remaining === 0 ? 'Complimentary (Demo)' : 'Calculated at live checkout'}</span>
+                    <span>Shipping</span>
+                    <span>Not available in demo</span>
                   </div>
                 </div>
 

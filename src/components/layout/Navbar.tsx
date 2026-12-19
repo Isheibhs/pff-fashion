@@ -4,6 +4,7 @@ import { Search, ShoppingBag, Menu, X } from 'lucide-react';
 import { ViewRoute } from '../../types';
 import { PffLogo } from '../ui/PffLogo';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
+import { useDialogKeyboard } from '../ui/useDialogKeyboard';
 
 interface NavbarProps {
   activeRoute: ViewRoute;
@@ -31,6 +32,7 @@ export function Navbar({
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const dialogRef = useDialogKeyboard(mobileOpen);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -97,7 +99,7 @@ export function Navbar({
                 isTransparent ? 'focus-ring-light' : ''
               }`}
             >
-              <PffLogo tone={isTransparent ? 'light' : 'dark'} />
+              <PffLogo tone="light" />
             </button>
           </div>
 
@@ -178,7 +180,7 @@ export function Navbar({
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div ref={dialogRef} className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -257,7 +259,7 @@ export function Navbar({
                   Search Collection
                 </button>
                 <p className="text-[11px] text-[#625E57] leading-relaxed">
-                  International minimalist ready-to-wear. Interactive demonstration storefront.
+                  PFF Fashion concept. Interactive demonstration storefront.
                 </p>
               </div>
             </motion.aside>

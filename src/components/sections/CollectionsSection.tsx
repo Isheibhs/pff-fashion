@@ -217,9 +217,9 @@ export function CollectionsSection({
 
               <div className="mt-8 grid grid-cols-3 gap-4 border-y border-[#D8D1C6] py-5 max-w-md">
                 {[
-                  { label: 'Virgin Wool', note: 'Traceable Mills' },
-                  { label: 'Grade-A', note: 'Cashmere' },
-                  { label: 'GOTS', note: 'Organic Cotton' },
+                  { label: '01', note: 'Outerwear' },
+                  { label: '02', note: 'Knitwear' },
+                  { label: '03', note: 'Tailoring' },
                 ].map((spec) => (
                   <div key={spec.label}>
                     <p

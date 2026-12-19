@@ -13,8 +13,142 @@
   --color-linen: #F4F1EA;
   --color-bronze: #7D6D5B;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Arial Black', 'Arial', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Campaign design */
+:root {
+  --ink: #171916;
+  --acid: #dcf65b;
+  --paper: #f1f0e8;
+}
+
+html, body { background: var(--paper); color: var(--ink); }
+body { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); }
+h2 { font-weight: 800 !important; letter-spacing: -0.055em; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible, .focus-ring-light:focus-visible {
+  outline: 3px solid #556800 !important;
+  outline-offset: 4px;
+}
+header :focus-visible, footer :focus-visible, .campaign-image :focus-visible {
+  outline-color: var(--acid) !important;
+}
+
+.campaign-hero {
+  padding: 94px clamp(16px, 3vw, 48px) 24px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 12px;
+  min-height: min(850px, 100svh);
+  background: var(--ink);
+  color: var(--ink);
+}
+.campaign-copy {
+  background: var(--acid);
+  border: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 4vw, 68px);
+  position: relative;
+  overflow: hidden;
+}
+.campaign-index, .campaign-label {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.campaign-index {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 13px;
+}
+.campaign-copy h1 {
+  margin: 24px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(54px, 8.8vw, 148px);
+  line-height: .85;
+  letter-spacing: -.085em;
+}
+.campaign-copy h1 span { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.campaign-description { font-size: 16px; font-weight: 600; margin: 12px 0 24px; }
+.campaign-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.campaign-button {
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 13px 16px;
+  font-weight: 750;
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.campaign-button.primary, .campaign-button:hover { background: var(--ink); color: white; }
+.campaign-image {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border: 2px solid #707467;
+  background: #45473e;
+}
+.campaign-image > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.campaign-glass {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: white;
+  background: rgba(23,25,22,.74);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.55);
+}
+.campaign-glass strong { display: block; font-size: 22px; line-height: 1.2; }
+.campaign-glass button {
+  border: 2px solid var(--acid);
+  color: var(--acid);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.marquee-wrapper { background: var(--acid) !important; border-block: 2px solid var(--ink); }
+.marquee-wrapper span { color: var(--ink) !important; font-weight: 750; }
+article.group { border: 2px solid var(--ink); background: var(--paper); box-shadow: 5px 5px 0 var(--ink); }
+article.group > div:nth-child(2) { padding: 14px; }
+article.group > div:first-child { border-bottom: 2px solid var(--ink); }
+.legal-page { max-width: 850px; margin: 0 auto; padding: 120px 24px 80px; }
+.legal-sheet {
+  border: 2px solid var(--ink);
+  background: #fffef8;
+  padding: clamp(22px, 5vw, 52px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.legal-sheet h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+.legal-sheet h2 { font-size: 24px; margin: 26px 0 8px; }
+.legal-sheet p, .legal-sheet li { line-height: 1.65; font-size: 16px; }
+.legal-sheet a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .campaign-hero { grid-template-columns: 1fr; min-height: auto; }
+  .campaign-copy h1 { font-size: clamp(58px, 15vw, 100px); }
+  .campaign-image { min-height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
 :root {
@@ -25,7 +159,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #F8F6F1;
+  background-color: #f1f0e8;
   color: #111110;
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -33,9 +167,27 @@ html {
 
 body {
   overflow-x: clip;
-  background-color: #F8F6F1;
+  background-color: #f1f0e8;
   color: #111110;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.site-footer { background: #171916; color: #fff; border-top: 5px solid #dcf65b; }
+.site-footer a, .site-footer button { text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.newsletter-panel { background: #dcf65b; border-block: 2px solid #171916; color: #171916; }
+.preview-input { border: 2px solid #171916; background: #fffef8; padding: 12px; min-height: 46px; }
+.newsletter-panel a { text-decoration: underline; }
+.site-shell { background: #f1f0e8; }
+.story-copy { background: #dcf65b; border: 2px solid #171916; padding: clamp(24px, 4vw, 56px); box-shadow: 6px 6px 0 #171916; }
+.story-image { width: 100%; height: 100%; min-height: 300px; max-height: 580px; object-fit: cover; border: 2px solid #171916; }
+header nav button[aria-current="page"] span { background: #dcf65b !important; }
+[role="dialog"] > div:not([class*="fixed"]) { border-color: #171916; }
+header { background: rgba(23,25,22,.94) !important; color: #fff !important; border-bottom: 2px solid #dcf65b !important; backdrop-filter: blur(16px); }
+header button { color: #fff !important; }
+header nav button { font-weight: 700 !important; letter-spacing: .07em !important; }
+header nav button[aria-current="page"] { color: #dcf65b !important; opacity: 1 !important; }
+@media (max-width: 760px) {
+  .campaign-hero { padding-top: 88px; }
 }
 
 /* Tabular figures for prices, sizes, quantities */

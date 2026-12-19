@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, Plus, Minus, ChevronDown, Ruler } from 'lucide-react';
 import { ColorOption, InfoModalKey, Product } from '../../types';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
+import { useDialogKeyboard } from '../ui/useDialogKeyboard';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -20,6 +21,7 @@ export function QuickViewModal({
   onOpenSizeGuide,
 }: QuickViewModalProps) {
   const [selectedColor, setSelectedColor] = useState<ColorOption | null>(null);
+  const dialogRef = useDialogKeyboard(Boolean(product && selectedColor));
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
   const [openAccordion, setOpenAccordion] = useState<'composition' | 'fit' | 'care' | null>('composition');
@@ -46,6 +48,7 @@ export function QuickViewModal({
     <AnimatePresence>
       {product && selectedColor && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[76] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
@@ -218,9 +221,9 @@ export function QuickViewModal({
                 <div className="divide-y divide-[#E2DDD3] border-y border-[#E2DDD3] pt-1">
                   {(
                     [
-                      { key: 'composition', label: 'Composition & Origin', value: `${product.composition}. ${product.origin}.` },
+                      { key: 'composition', label: 'Concept details', value: 'This is an illustrative design. Materials and origin are not verified.' },
                       { key: 'fit', label: 'Fit & Silhouette', value: product.fit },
-                      { key: 'care', label: 'Care Instructions', value: product.care },
+                      { key: 'care', label: 'Care Instructions', value: 'For a real garment, follow its care label.' },
                     ] as const
                   ).map((row) => {
                     const isOpen = openAccordion === row.key;

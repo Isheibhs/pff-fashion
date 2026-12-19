@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { InfoModalKey } from '../../types';
 import { INFO_MODALS, SIZE_TABLE } from '../../data/content';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
+import { useDialogKeyboard } from '../ui/useDialogKeyboard';
 
 interface InfoModalProps {
   modalKey: InfoModalKey;
@@ -11,6 +12,7 @@ interface InfoModalProps {
 }
 
 export function InfoModal({ modalKey, onClose }: InfoModalProps) {
+  const dialogRef = useDialogKeyboard(Boolean(modalKey));
   useEffect(() => {
     if (!modalKey) return;
     document.body.style.overflow = 'hidden';
@@ -30,6 +32,7 @@ export function InfoModal({ modalKey, onClose }: InfoModalProps) {
     <AnimatePresence>
       {content && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[78] flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"

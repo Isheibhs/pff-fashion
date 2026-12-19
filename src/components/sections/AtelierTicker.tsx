@@ -6,9 +6,9 @@ export function AtelierTicker() {
   return (
     <div
       className="marquee-wrapper overflow-hidden border-b border-[#E2DDD3] bg-[#F8F6F1] py-4 select-none"
-      aria-label="Brand ethos ticker"
+      aria-label="Collection themes"
     >
-      <div className="animate-pff-marquee items-center">
+      <div className="animate-pff-marquee items-center" aria-hidden="true">
         {repeated.map((item, idx) => (
           <span
             key={`${item}-${idx}`}

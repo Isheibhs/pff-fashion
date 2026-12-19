@@ -77,11 +77,11 @@ export const INFO_MODALS: Record<Exclude<InfoModalKey, null>, InfoModalContent> 
       },
       {
         heading: 'Where are PFF Fashion pieces conceptually designed?',
-        body: 'Collections reflect an international minimalist atelier ethos inspired by Parisian line, Italian wool milling, and disciplined monochrome palettes.',
+        body: 'The collection is a fictional fashion concept with an emphasis on shape, texture and contrast.',
       },
       {
         heading: 'Are items restocked once seasonal runs finish?',
-        body: 'Core garments in our Essential Collection are replenished throughout the year. Seasonal Campaign pieces are produced in focused limited editions.',
+        body: 'The catalog is illustrative. There is no live inventory or restocking service.',
       },
     ],
   },
