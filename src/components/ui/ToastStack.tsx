@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { X, Check } from 'lucide-react';
 import { ToastNotice } from '../../types';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
@@ -24,17 +24,17 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
-            className="pointer-events-auto bg-[#111110] text-[#F8F6F1] px-4 py-3.5 border border-white/10 shadow-xl flex items-start gap-3"
+            className="pointer-events-auto bg-wine text-ivory px-4 py-3.5 border border-white/10 shadow-xl flex items-start gap-3"
           >
-            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-[#DFD7C8]/60 text-[#DFD7C8]">
+            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-sand/60 text-sand">
               <Check className="h-2.5 w-2.5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] tracking-[0.06em] uppercase font-medium leading-snug">
+              <p className="text-[12px] font-medium leading-snug">
                 {toast.message}
               </p>
               {toast.detail && (
-                <p className="mt-1 text-[12px] text-[#F8F6F1]/70 truncate">
+                <p className="mt-1 text-[12px] text-ivory/70 truncate">
                   {toast.detail}
                 </p>
               )}
@@ -45,7 +45,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
                     toast.onUndo?.();
                     onDismiss(toast.id);
                   }}
-                  className="mt-2 text-[11px] uppercase tracking-[0.14em] text-[#DFD7C8] underline underline-offset-4 hover:text-white transition-colors cursor-pointer"
+                  className="mt-2 text-[13px] text-sand underline underline-offset-4 hover:text-white transition-colors cursor-pointer"
                 >
                   {toast.undoLabel}
                 </button>
@@ -55,7 +55,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
               type="button"
               aria-label="Dismiss notification"
               onClick={() => onDismiss(toast.id)}
-              className="text-[#F8F6F1]/60 hover:text-white transition-colors p-0.5 cursor-pointer"
+              className="text-ivory/60 hover:text-white transition-colors p-0.5 cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

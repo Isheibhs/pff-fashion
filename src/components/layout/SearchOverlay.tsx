@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { Search, X, ArrowUpRight } from 'lucide-react';
 import { Product } from '../../types';
 import { PRODUCTS } from '../../data/catalog';
@@ -21,7 +21,6 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = 'hidden';
     const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -29,7 +28,6 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
     window.addEventListener('keydown', onKey);
     return () => {
       window.clearTimeout(timer);
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [open, onClose]);
@@ -76,11 +74,11 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-            className="relative bg-[#F8F6F1] text-[#111110] border-b border-[#E2DDD3] shadow-2xl max-h-[90dvh] overflow-y-auto"
+            className="relative glass-panel search-panel text-ink border-b border-line max-h-[90dvh] overflow-y-auto"
           >
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
-              <div className="flex items-center justify-between gap-4 border-b border-[#111110] pb-4">
-                <Search className="w-5 h-5 text-[#625E57] shrink-0" strokeWidth={1.4} aria-hidden="true" />
+              <div className="flex items-center justify-between gap-4 border-b border-wine pb-4">
+                <Search className="w-5 h-5 text-muted shrink-0" strokeWidth={1.4} aria-hidden="true" />
                 <label htmlFor="pff-search-input" className="sr-only">
                   Search garments, materials, or colors
                 </label>
@@ -91,14 +89,14 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search coats, cashmere, tailoring, ivory..."
-                  className="w-full bg-transparent text-[22px] sm:text-[28px] font-light tracking-[0.01em] placeholder:text-[#8E877D] focus:outline-none"
+                  className="w-full bg-transparent text-[22px] sm:text-[28px] font-light placeholder:text-muted focus:outline-none"
                   style={{ fontFamily: 'var(--font-display)' }}
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="text-[11px] uppercase tracking-[0.16em] text-[#625E57] hover:text-[#111110] cursor-pointer whitespace-nowrap px-2"
+                    className="text-[13px] text-muted hover:text-ink cursor-pointer whitespace-nowrap px-2"
                   >
                     Clear
                   </button>
@@ -115,7 +113,7 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
 
               {/* Suggested terms */}
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#625E57] mr-2">
+                <span className="text-[12px] text-muted mr-2">
                   Suggested
                 </span>
                 {SUGGESTED_QUERIES.map((term) => (
@@ -123,10 +121,10 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className={`px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase border transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 text-[13px] border transition-colors cursor-pointer ${
                       query.toLowerCase() === term.toLowerCase()
-                        ? 'border-[#111110] bg-[#111110] text-[#F8F6F1]'
-                        : 'border-[#E2DDD3] text-[#4A4742] hover:border-[#111110]'
+                        ? 'border-wine bg-wine text-ivory'
+                        : 'border-line text-secondary hover:border-wine'
                     }`}
                   >
                     {term}
@@ -137,7 +135,7 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
               {/* Results */}
               <div className="mt-8">
                 <div className="flex items-center justify-between mb-5">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#625E57]">
+                  <p className="text-[13px] text-muted">
                     {query.trim()
                       ? `${results.length} Result${results.length === 1 ? '' : 's'} for “${query.trim()}”`
                       : 'Curated Highlights'}
@@ -145,20 +143,20 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
                 </div>
 
                 {results.length === 0 ? (
-                  <div className="py-14 text-center border border-dashed border-[#D6CFC3]">
+                  <div className="py-14 text-center border border-dashed border-line">
                     <p
-                      className="text-[26px] text-[#111110]"
+                      className="text-[26px] text-ink"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       No garments found.
                     </p>
-                    <p className="mt-2 text-[13px] text-[#625E57]">
+                    <p className="mt-2 text-[13px] text-muted">
                       Try searching by silhouette (“Coat”, “Blazer”), material (“Cashmere”, “Wool”), or tone (“Ivory”, “Obsidian”).
                     </p>
                     <button
                       type="button"
                       onClick={() => setQuery('')}
-                      className="mt-6 px-6 py-2.5 border border-[#111110] text-[11px] uppercase tracking-[0.18em] cursor-pointer hover:bg-[#111110] hover:text-[#F8F6F1] transition-colors"
+                      className="mt-6 px-6 py-2.5 border border-wine text-[13px] cursor-pointer hover:bg-wine hover:text-ivory transition-colors"
                     >
                       Reset Search
                     </button>
@@ -175,7 +173,7 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
                         }}
                         className="group text-left cursor-pointer"
                       >
-                        <div className="relative aspect-[3/4] overflow-hidden bg-[#EFECE5]">
+                        <div className="relative aspect-[3/4] overflow-hidden bg-cream">
                           <img
                             src={product.image}
                             alt={product.imageAlt}
@@ -185,19 +183,19 @@ export function SearchOverlay({ open, onClose, onSelectProduct }: SearchOverlayP
                         </div>
                         <div className="mt-3 flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-[13px] font-medium text-[#111110] truncate">
+                            <p className="text-[13px] font-medium text-ink truncate">
                               {product.name}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-[#625E57] uppercase tracking-[0.1em]">
+                            <p className="mt-0.5 text-[13px] text-muted ">
                               {product.gender} · {product.category}
                             </p>
                           </div>
                           <ArrowUpRight
-                            className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#625E57] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111110]"
+                            className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="mt-1 text-[13px] text-[#111110] tabular-nums">
+                        <p className="mt-1 text-[13px] text-ink tabular-nums">
                           ${product.price.toLocaleString()}
                         </p>
                       </button>

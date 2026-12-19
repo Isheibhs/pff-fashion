@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { X, Plus, Minus, ChevronDown, Ruler } from 'lucide-react';
 import { ColorOption, InfoModalKey, Product } from '../../types';
 import { EDITORIAL_EASE } from '../motion/MotionPrimitives';
@@ -32,14 +32,11 @@ export function QuickViewModal({
     setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
     setQuantity(1);
     setOpenAccordion('composition');
-
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [product, initialColor, onClose]);
@@ -68,37 +65,38 @@ export function QuickViewModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.985 }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="relative z-10 w-full max-w-[980px] max-h-[92dvh] overflow-y-auto bg-[#F8F6F1] text-[#111110] shadow-2xl grid grid-cols-1 md:grid-cols-12"
+            className="relative z-10 w-full max-w-[980px] max-h-[92dvh] overflow-y-auto glass-panel quick-view-panel text-ink grid grid-cols-1 md:grid-cols-12"
           >
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close quick view"
-              className="absolute top-3 right-3 z-20 w-10 h-10 bg-[#F8F6F1]/90 backdrop-blur-sm flex items-center justify-center text-[#111110] hover:bg-[#111110] hover:text-[#F8F6F1] transition-colors cursor-pointer"
+              className="absolute top-3 right-3 z-20 w-10 h-10 bg-ivory/90 backdrop-blur-sm flex items-center justify-center text-ink hover:bg-wine hover:text-ivory transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
 
             {/* Left: Large Studio Image */}
-            <div className="md:col-span-6 bg-[#EFECE5] aspect-[3/4] md:aspect-auto md:min-h-[580px] relative overflow-hidden">
+            <div className="md:col-span-6 bg-cream aspect-[3/4] md:aspect-auto md:min-h-[580px] relative overflow-hidden">
               <img
                 src={product.image}
                 alt={product.imageAlt}
                 className="h-full w-full object-cover object-top"
               />
               {product.badge && (
-                <span className="absolute top-4 left-4 bg-[#F8F6F1]/92 px-3 py-1 text-[9px] uppercase tracking-[0.22em] text-[#111110]">
+                <span className="absolute top-4 left-4 bg-ivory/92 px-3 py-1 text-[12px] text-ink">
                   {product.badge}
                 </span>
               )}
+              {product.imageNote && <p className="quick-view-image-note">{product.imageNote}</p>}
             </div>
 
             {/* Right: Garment Details & Selector */}
             <div className="md:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
               <div className="space-y-6">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D6D5B]">
+                  <p className="text-[12px] text-wine">
                     {product.gender} · {product.category} · {product.sku}
                   </p>
                   <h2
@@ -108,21 +106,21 @@ export function QuickViewModal({
                   >
                     {product.name}
                   </h2>
-                  <p className="mt-1.5 text-[13px] text-[#625E57]">{product.subtitle}</p>
+                  <p className="mt-1.5 text-[13px] text-muted">{product.subtitle}</p>
                   <p className="mt-4 text-[20px] font-medium tabular-nums">
                     ${product.price.toLocaleString()}
                   </p>
                 </div>
 
-                <p className="text-[13px] leading-relaxed text-[#4A4742]">
+                <p className="text-[13px] leading-relaxed text-secondary">
                   {product.description}
                 </p>
 
                 {/* Color Swatch Selector */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
-                    <span className="text-[#625E57]">Color</span>
-                    <span className="text-[#111110] font-medium">{selectedColor.name}</span>
+                  <div className="flex items-center justify-between text-[13px] ">
+                    <span className="text-muted">Color</span>
+                    <span className="text-ink font-medium">{selectedColor.name}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     {product.colors.map((color) => {
@@ -135,7 +133,7 @@ export function QuickViewModal({
                           aria-label={`Select color ${color.name}`}
                           aria-pressed={active}
                           className={`w-7 h-7 rounded-full p-[3px] border transition-colors cursor-pointer ${
-                            active ? 'border-[#111110]' : 'border-[#D8D1C6] hover:border-[#8C8377]'
+                            active ? 'border-wine' : 'border-line hover:border-muted'
                           }`}
                         >
                           <span
@@ -150,12 +148,12 @@ export function QuickViewModal({
 
                 {/* Size Selector */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
-                    <span className="text-[#625E57]">Size</span>
+                  <div className="flex items-center justify-between text-[13px] ">
+                    <span className="text-muted">Size</span>
                     <button
                       type="button"
                       onClick={() => onOpenSizeGuide('sizing')}
-                      className="inline-flex items-center gap-1.5 text-[#111110] underline underline-offset-4 hover:opacity-70 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer"
                     >
                       <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
                       Size Guide
@@ -170,10 +168,10 @@ export function QuickViewModal({
                           type="button"
                           onClick={() => setSelectedSize(size)}
                           aria-pressed={active}
-                          className={`h-11 text-[11px] uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
+                          className={`h-11 text-[13px] border transition-colors cursor-pointer ${
                             active
-                              ? 'border-[#111110] bg-[#111110] text-[#F8F6F1]'
-                              : 'border-[#D8D1C6] text-[#111110] hover:border-[#111110]'
+                              ? 'border-wine bg-wine text-ivory'
+                              : 'border-line text-ink hover:border-wine'
                           }`}
                         >
                           {size}
@@ -184,13 +182,13 @@ export function QuickViewModal({
                 </div>
 
                 {/* Quantity + Add to Bag */}
-                <div className="flex items-stretch gap-3 pt-1">
-                  <div className="inline-flex items-center border border-[#D8D1C6]">
+                <div className="quick-view-actions flex items-stretch gap-3 pt-1">
+                  <div className="inline-flex items-center border border-line">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="w-10 h-12 inline-flex items-center justify-center hover:bg-[#EFECE5] transition-colors cursor-pointer"
+                      className="w-10 h-12 inline-flex items-center justify-center hover:bg-cream transition-colors cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -199,7 +197,7 @@ export function QuickViewModal({
                       type="button"
                       aria-label="Increase quantity"
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="w-10 h-12 inline-flex items-center justify-center hover:bg-[#EFECE5] transition-colors cursor-pointer"
+                      className="w-10 h-12 inline-flex items-center justify-center hover:bg-cream transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -211,14 +209,14 @@ export function QuickViewModal({
                       onAddToBag(product, selectedColor, selectedSize, quantity);
                       onClose();
                     }}
-                    className="flex-1 h-12 bg-[#111110] text-[#F8F6F1] text-[11px] uppercase tracking-[0.2em] cursor-pointer hover:bg-[#2A2926] transition-colors"
+                    className="flex-1 h-12 bg-wine text-ivory text-[13px] cursor-pointer hover:bg-burgundy transition-colors"
                   >
-                    Add to Bag — ${(product.price * quantity).toLocaleString()}
+                    Add to Bag · ${(product.price * quantity).toLocaleString()}
                   </button>
                 </div>
 
                 {/* Craft Details Accordion */}
-                <div className="divide-y divide-[#E2DDD3] border-y border-[#E2DDD3] pt-1">
+                <div className="divide-y divide-line border-y border-line pt-1">
                   {(
                     [
                       { key: 'composition', label: 'Concept details', value: 'This is an illustrative design. Materials and origin are not verified.' },
@@ -233,7 +231,7 @@ export function QuickViewModal({
                           type="button"
                           onClick={() => setOpenAccordion(isOpen ? null : row.key)}
                           aria-expanded={isOpen}
-                          className="w-full py-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#111110] cursor-pointer"
+                          className="w-full py-3.5 flex items-center justify-between text-[13px] text-ink cursor-pointer"
                         >
                           <span>{row.label}</span>
                           <ChevronDown
@@ -252,7 +250,7 @@ export function QuickViewModal({
                               transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
                               className="overflow-hidden"
                             >
-                              <p className="pb-4 text-[12px] leading-relaxed text-[#625E57]">
+                              <p className="pb-4 text-[12px] leading-relaxed text-muted">
                                 {row.value}
                               </p>
                             </motion.div>

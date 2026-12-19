@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Search, ShoppingBag, Menu, X } from 'lucide-react';
 import { ViewRoute } from '../../types';
 import { PffLogo } from '../ui/PffLogo';
@@ -48,12 +48,6 @@ export function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -63,8 +57,6 @@ export function Navbar({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const isTransparent = activeRoute === 'home' && !scrolled && !mobileOpen;
-
   const handleLinkClick = (route: ViewRoute) => {
     setMobileOpen(false);
     onNavigate(route);
@@ -73,11 +65,7 @@ export function Navbar({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          isTransparent
-            ? 'bg-gradient-to-b from-black/45 via-black/20 to-transparent text-[#F8F6F1] border-b border-transparent'
-            : 'bg-[#F8F6F1]/92 backdrop-blur-md text-[#111110] border-b border-[#E2DDD3]'
-        }`}
+        className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled || activeRoute !== 'home' ? 'is-scrolled' : ''}`}
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-[72px] sm:h-[78px] flex items-center justify-between gap-4">
           {/* Left: Mobile Menu + Brand Logo */}
@@ -96,7 +84,7 @@ export function Navbar({
               onClick={() => handleLinkClick('home')}
               aria-label="PFF Fashion Home"
               className={`cursor-pointer transition-opacity hover:opacity-75 ${
-                isTransparent ? 'focus-ring-light' : ''
+                'focus-ring-light'
               }`}
             >
               <PffLogo tone="light" />
@@ -113,9 +101,9 @@ export function Navbar({
                   type="button"
                   onClick={() => handleLinkClick(item.route)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-2 text-[11px] uppercase tracking-[0.18em] font-medium whitespace-nowrap cursor-pointer transition-opacity hover:opacity-100 ${
+                  className={`relative py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer transition-opacity hover:opacity-100 ${
                     isActive ? 'opacity-100' : 'opacity-75'
-                  } ${isTransparent ? 'focus-ring-light' : ''}`}
+                  } ${'focus-ring-light'}`}
                 >
                   {item.label}
                   {isActive && (
@@ -123,7 +111,7 @@ export function Navbar({
                       layoutId="nav-active-underline"
                       transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
                       className={`absolute left-0 right-0 bottom-0.5 h-px ${
-                        isTransparent ? 'bg-[#F8F6F1]' : 'bg-[#111110]'
+                        'nav-progress'
                       }`}
                     />
                   )}
@@ -139,7 +127,7 @@ export function Navbar({
               onClick={onOpenSearch}
               aria-label="Search catalog"
               className={`inline-flex items-center justify-center w-11 h-11 cursor-pointer transition-opacity hover:opacity-65 ${
-                isTransparent ? 'focus-ring-light' : ''
+                'focus-ring-light'
               }`}
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
@@ -149,7 +137,7 @@ export function Navbar({
               onClick={onOpenCart}
               aria-label={`Open shopping bag, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
               className={`relative inline-flex items-center justify-center gap-1.5 min-w-[44px] h-11 px-2 cursor-pointer transition-opacity hover:opacity-65 ${
-                isTransparent ? 'focus-ring-light' : ''
+                'focus-ring-light'
               }`}
             >
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
@@ -158,7 +146,7 @@ export function Navbar({
                 initial={{ scale: 1.35, opacity: 0.6 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                className="text-[11px] tabular-nums font-medium"
+                className="text-[13px] tabular-nums font-medium"
                 aria-hidden="true"
               >
                 {cartCount}
@@ -171,9 +159,7 @@ export function Navbar({
         <motion.div
           aria-hidden="true"
           style={{ scaleX, transformOrigin: '0% 50%' }}
-          className={`h-px w-full ${
-            isTransparent ? 'bg-[#F8F6F1]/50' : 'bg-[#111110]/70'
-          }`}
+          className="nav-progress h-px w-full"
         />
       </header>
 
@@ -194,10 +180,10 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
-              className="fixed inset-y-0 left-0 w-full max-w-[360px] bg-[#F8F6F1] text-[#111110] flex flex-col justify-between p-6 sm:p-8 shadow-2xl"
+              className="fixed inset-y-0 left-0 w-full max-w-[360px] bg-ivory text-ink flex flex-col justify-between overflow-y-auto p-6 sm:p-8 shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between pb-6 border-b border-[#E2DDD3]">
+                <div className="flex items-center justify-between pb-6 border-b border-line">
                   <button
                     type="button"
                     onClick={() => handleLinkClick('home')}
@@ -216,7 +202,7 @@ export function Navbar({
                   </button>
                 </div>
 
-                <nav aria-label="Mobile navigation" className="mt-8 flex flex-col divide-y divide-[#E2DDD3]/70">
+                <nav aria-label="Mobile navigation" className="mt-8 flex flex-col divide-y divide-line/70">
                   {NAV_ITEMS.map((item, idx) => {
                     const isActive = activeRoute === item.route;
                     return (
@@ -230,14 +216,14 @@ export function Navbar({
                         className="py-4 flex items-center justify-between text-left cursor-pointer group"
                       >
                         <span
-                          className={`text-[28px] leading-none tracking-[0.02em] transition-transform duration-300 group-hover:translate-x-1.5 ${
-                            isActive ? 'italic text-[#111110]' : 'text-[#4A4742]'
+                          className={`text-[28px] leading-none transition-transform duration-300 group-hover:translate-x-1.5 ${
+                            isActive ? 'italic text-ink' : 'text-secondary'
                           }`}
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {item.label}
                         </span>
-                        <span className="text-[11px] tracking-[0.2em] text-[#625E57] tabular-nums">
+                        <span className="text-[13px] text-muted tabular-nums">
                           0{idx + 1}
                         </span>
                       </motion.button>
@@ -246,19 +232,19 @@ export function Navbar({
                 </nav>
               </div>
 
-              <div className="pt-6 border-t border-[#E2DDD3] space-y-4">
+              <div className="pt-6 border-t border-line space-y-4">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
                     onOpenSearch();
                   }}
-                  className="w-full h-12 border border-[#111110]/20 flex items-center justify-center gap-2.5 text-[11px] uppercase tracking-[0.18em] cursor-pointer hover:border-[#111110] transition-colors"
+                  className="w-full h-12 border border-wine/20 flex items-center justify-center gap-2.5 text-[13px] cursor-pointer hover:border-wine transition-colors"
                 >
                   <Search className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" />
                   Search Collection
                 </button>
-                <p className="text-[11px] text-[#625E57] leading-relaxed">
+                <p className="text-[13px] text-muted leading-relaxed">
                   PFF Fashion concept. Interactive demonstration storefront.
                 </p>
               </div>

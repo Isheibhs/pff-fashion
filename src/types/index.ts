@@ -54,6 +54,7 @@ export interface Product {
   collections: CollectionSlug[];
   image: string;
   imageAlt: string;
+  imageNote?: string;
   colors: ColorOption[];
   sizes: string[];
   badge?: string;

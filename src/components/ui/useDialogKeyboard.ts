@@ -24,10 +24,23 @@ export function useDialogKeyboard(open: boolean) {
         event.preventDefault(); first.focus();
       }
     };
+    const onScrollGesture = (event: Event) => {
+      let element = event.target instanceof Element ? event.target : null;
+      while (element && element !== dialog) {
+        const style = getComputedStyle(element);
+        if (/(auto|scroll)/.test(style.overflowY) && element.scrollHeight > element.clientHeight) return;
+        element = element.parentElement;
+      }
+      if (event.cancelable) event.preventDefault();
+    };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('wheel', onScrollGesture, { passive: false, capture: true });
+    document.addEventListener('touchmove', onScrollGesture, { passive: false, capture: true });
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('wheel', onScrollGesture, true);
+      document.removeEventListener('touchmove', onScrollGesture, true);
       if (previous?.isConnected) previous.focus();
     };
   }, [open]);

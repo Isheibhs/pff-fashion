@@ -1,5 +1,13 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowDown } from 'lucide-react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ViewRoute } from '../../types';
+import { FashionButton } from '../ui/FashionButton';
+
+gsap.registerPlugin(useGSAP);
+gsap.config({ autoSleep: 12 });
 
 interface HeroSectionProps {
   ready: boolean;
@@ -7,28 +15,42 @@ interface HeroSectionProps {
   onScrollToCatalog: () => void;
 }
 
-export function HeroSection({ onNavigate, onScrollToCatalog }: HeroSectionProps) {
+export function HeroSection({ ready, onNavigate, onScrollToCatalog }: HeroSectionProps) {
+  const hero = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '9%']);
+
+  useGSAP(() => {
+    if (!ready || reduced) return;
+    const timeline = gsap.timeline({ defaults: { duration: .85, ease: 'power3.out' } });
+    timeline.fromTo('.campaign-kicker', { opacity: 0, y: 12 }, { opacity: 1, y: 0 })
+      .fromTo('.campaign-line', { opacity: .65, y: 24 }, { opacity: 1, y: 0, stagger: .1 }, '-=.55')
+      .fromTo('.campaign-description, .campaign-actions', { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: .09 }, '-=.55');
+  }, { scope: hero, dependencies: [ready, reduced], revertOnUpdate: true });
+
   return (
-    <section className="campaign-hero" aria-label="PFF Fashion campaign">
-      <div className="campaign-copy">
-        <div className="campaign-index"><span> PFF / 01 </span><span>Fashion concept</span></div>
-        <h1>DEFINE<br />YOUR<br /><span>STYLE.</span></h1>
-        <p className="campaign-description">Explore the PFF Fashion collection.</p>
+    <section ref={hero} className="campaign-hero" aria-label="PFF Fashion campaign">
+      <motion.img
+        className="campaign-photo"
+        src="/images/hero-campaign.webp"
+        alt="Two models in dark and sand-colored outerwear in a sunlit stone gallery"
+        fetchPriority="high"
+        style={reduced ? undefined : { y: photoY }}
+      />
+      <div className="campaign-shade" aria-hidden="true" />
+      <div className="campaign-content">
+        <p className="eyebrow campaign-kicker">PFF Fashion · Campaign 01</p>
+        <h1><span className="campaign-line block">Define your</span><span className="campaign-line campaign-em block">style.</span></h1>
+        <p className="campaign-description">An editorial collection of sculpted tailoring and considered layers.</p>
         <div className="campaign-actions">
-          <button type="button" className="campaign-button primary" onClick={() => onNavigate('men')}>
-            Shop men <ArrowUpRight aria-hidden="true" size={20} />
-          </button>
-          <button type="button" className="campaign-button" onClick={() => onNavigate('women')}>
-            Shop women <ArrowUpRight aria-hidden="true" size={20} />
-          </button>
+          <FashionButton label="Explore women" onClick={() => onNavigate('women')} />
+          <FashionButton label="Explore men" quiet onClick={() => onNavigate('men')} />
         </div>
       </div>
-      <div className="campaign-image">
-        <img src="/images/hero-campaign.webp" alt="Fashion campaign concept with dark tailoring and sand-colored outerwear in a stone gallery" fetchPriority="high" />
-        <div className="campaign-glass">
-          <div><span className="campaign-label">Campaign study</span><strong>Collection 01</strong></div>
-          <button type="button" onClick={onScrollToCatalog} aria-label="Explore featured wardrobe"><ArrowDown size={22} aria-hidden="true" /></button>
-        </div>
+      <div className="campaign-glass">
+        <div><span className="eyebrow">Campaign study</span><strong>Collection 01</strong></div>
+        <button type="button" onClick={onScrollToCatalog} aria-label="Scroll to featured wardrobe"><ArrowDown size={19} aria-hidden="true" /></button>
       </div>
     </section>
   );

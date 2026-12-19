@@ -1,5 +1,5 @@
 import { ReactNode, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 export const EXIT_EASE = [0.4, 0, 1, 1] as const;
@@ -96,13 +96,13 @@ export function ParallaxFrame({
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden bg-[#EFECE5] ${className}`}>
+    <div ref={ref} className={`relative overflow-hidden bg-cream ${className}`}>
       <motion.img
         src={src}
         alt={alt}
         loading="lazy"
         style={{ y, scale: 1.09 }}
-        className={`h-full w-full object-cover object-center will-change-transform ${imgClassName}`}
+        className={`h-full w-full object-cover object-center ${imgClassName}`}
       />
     </div>
   );
@@ -117,7 +117,7 @@ export function HairlineRule({ className = '', dark = false }: { className?: str
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
       style={{ transformOrigin: 'left center' }}
-      className={`h-px w-full ${dark ? 'bg-white/15' : 'bg-[#E2DDD3]'} ${className}`}
+      className={`h-px w-full ${dark ? 'bg-white/15' : 'bg-line'} ${className}`}
     />
   );
 }

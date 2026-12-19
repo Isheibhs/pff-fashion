@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   CartItem,
   CollectionSlug,
@@ -10,7 +10,6 @@ import {
   ViewRoute,
 } from './types';
 import { COLLECTIONS, PRODUCTS } from './data/catalog';
-import { IntroLoader } from './components/ui/IntroLoader';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { SearchOverlay } from './components/layout/SearchOverlay';
@@ -37,6 +36,16 @@ function readInitialRoute(): ViewRoute {
   return ROUTE_LIST.includes(hash as ViewRoute) ? (hash as ViewRoute) : 'home';
 }
 
+function readInitialCollection(): CollectionSlug | 'all' {
+  const selected = window.history.state?.collection as CollectionSlug | undefined;
+  return window.location.hash === '#collections' && selected && COLLECTIONS.some(c => c.slug === selected)
+    ? selected : 'all';
+}
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+}
+
 function readInitialCart(): CartItem[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -49,9 +58,8 @@ function readInitialCart(): CartItem[] {
 }
 
 export default function App() {
-  const [loaderVisible, setLoaderVisible] = useState(true);
   const [activeRoute, setActiveRoute] = useState<ViewRoute>(readInitialRoute);
-  const [collectionPreset, setCollectionPreset] = useState<CollectionSlug | 'all'>('all');
+  const [collectionPreset, setCollectionPreset] = useState<CollectionSlug | 'all'>(readInitialCollection);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>(readInitialCart);
@@ -61,6 +69,10 @@ export default function App() {
   }>({ product: null });
   const [infoModal, setInfoModal] = useState<InfoModalKey>(null);
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const closeCart = useCallback(() => setCartOpen(false), []);
+  const closeQuickView = useCallback(() => setQuickViewState({ product: null }), []);
+  const closeInfo = useCallback(() => setInfoModal(null), []);
 
   const catalogAnchorRef = useRef<HTMLDivElement>(null);
 
@@ -73,15 +85,22 @@ export default function App() {
   }, [cartItems]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const route = window.location.hash.slice(1) as ViewRoute;
+    const syncRoute = () => {
+      const hash = window.location.hash.slice(1);
+      const route = (hash || 'home') as ViewRoute;
       if (ROUTE_LIST.includes(route)) {
         setActiveRoute(route);
-        window.scrollTo({ top: 0 });
+        const selected = window.history.state?.collection as CollectionSlug | undefined;
+        setCollectionPreset(selected && COLLECTIONS.some(c => c.slug === selected) ? selected : 'all');
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   const dismissToast = useCallback((id: string) => {
@@ -102,22 +121,24 @@ export default function App() {
   const handleNavigate = useCallback((route: ViewRoute) => {
     setActiveRoute(route);
     setCollectionPreset('all');
-    window.history.replaceState(null, '', route === 'home' ? '#home' : `#${route}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.location.hash !== `#${route}`) window.history.pushState({ collection: 'all' }, '', `#${route}`);
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }, []);
 
   const handleSelectCollection = useCallback((slug: CollectionSlug) => {
     setCollectionPreset(slug);
     setActiveRoute('collections');
-    window.history.replaceState(null, '', `#collections`);
+    window.history.pushState({ collection: slug }, '', '#collections');
     window.setTimeout(() => {
-      catalogAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 120);
+      if (window.location.hash === '#collections') {
+        catalogAnchorRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      }
+    }, 550);
   }, []);
 
   const handleScrollToCatalog = useCallback(() => {
     const el = document.getElementById('home-catalog');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }, []);
 
   const handleAddToBag = useCallback(
@@ -165,39 +186,26 @@ export default function App() {
 
   const handleRemoveItem = useCallback(
     (key: string) => {
-      setCartItems((prev) => {
-        const removed = prev.find((item) => item.key === key);
-        if (removed) {
-          pushToast({
-            message: 'Removed from Bag',
-            detail: removed.name,
-            undoLabel: 'Undo',
-            onUndo: () => {
-              setCartItems((current) =>
-                current.some((c) => c.key === removed.key)
-                  ? current
-                  : [...current, removed]
-              );
-            },
-          });
-        }
-        return prev.filter((item) => item.key !== key);
-      });
+      setCartItems(prev => prev.filter(item => item.key !== key));
     },
-    [pushToast]
+    []
   );
 
   const handleClearBag = useCallback(() => {
-    const snapshot = cartItems;
     setCartItems([]);
-    if (snapshot.length > 0) {
-      pushToast({
-        message: 'Shopping Bag Cleared',
-        undoLabel: 'Restore',
-        onUndo: () => setCartItems(snapshot),
-      });
-    }
-  }, [cartItems, pushToast]);
+  }, []);
+
+  const handleRestoreItems = useCallback((items: CartItem[]) => {
+    setCartItems(current => {
+      const restored = [...current];
+      for (const item of items) {
+        const index = restored.findIndex(existing => existing.key === item.key);
+        if (index < 0) restored.push(item);
+        else restored[index] = { ...restored[index], quantity: restored[index].quantity + item.quantity };
+      }
+      return restored;
+    });
+  }, []);
 
   const cartCount = useMemo(
     () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
@@ -217,18 +225,19 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh flex flex-col site-shell text-[#111110]">
+      <div className="min-h-dvh flex flex-col site-shell text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-[#111110] focus:text-[#F8F6F1] focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.18em]"
+          onClick={event => {
+            event.preventDefault();
+            const main = document.getElementById('main-content');
+            main?.focus();
+            main?.scrollIntoView({ behavior: scrollBehavior() });
+          }}
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-wine focus:text-ivory focus:px-4 focus:py-2 focus:text-xs"
         >
           Skip to main content
         </a>
-
-        <IntroLoader
-          visible={loaderVisible}
-          onComplete={() => setLoaderVisible(false)}
-        />
 
         <Navbar
           activeRoute={activeRoute}
@@ -238,7 +247,7 @@ export default function App() {
           cartCount={cartCount}
         />
 
-        <main id="main-content" className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           {LEGAL_ROUTES.includes(activeRoute as LegalRoute) ? (
             <LegalPage route={activeRoute as LegalRoute} />
           ) : <AnimatePresence mode="wait">
@@ -251,7 +260,7 @@ export default function App() {
                 transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
               >
                 <HeroSection
-                  ready={!loaderVisible}
+                  ready
                   onNavigate={handleNavigate}
                   onScrollToCatalog={handleScrollToCatalog}
                 />
@@ -265,7 +274,7 @@ export default function App() {
                   id="home-catalog"
                   eyebrow="The Edit"
                   title="Featured Wardrobe"
-                  subtitle="Architectural essentials and seasonal outerwear crafted in monochrome tones of obsidian, ivory, sand, and stone."
+                  subtitle="Browse the tailoring, outerwear and wardrobe essentials in the PFF concept collection."
                   products={PRODUCTS}
                   onQuickView={(product, color) => setQuickViewState({ product, color })}
                   onQuickAdd={(product, color, size) => handleAddToBag(product, color, size, 1)}
@@ -288,7 +297,7 @@ export default function App() {
                   id="new-arrivals-grid"
                   eyebrow="Latest Release · Edit 01"
                   title="New Arrivals"
-                  subtitle="Fresh silhouettes shaped for quiet presence — structured wool overcoats, relaxed blazers, and fluid ivory trousers."
+                  subtitle="Explore the latest additions to the PFF concept wardrobe."
                   products={newArrivalsProducts}
                   onQuickView={(product, color) => setQuickViewState({ product, color })}
                   onQuickAdd={(product, color, size) => handleAddToBag(product, color, size, 1)}
@@ -310,7 +319,7 @@ export default function App() {
                   id="men-grid"
                   eyebrow="Menswear · Autumn / Winter 2026"
                   title="Men"
-                  subtitle="Disciplined coats, unlined linen-wool tailoring, heavy merino knitwear, and pleated drape trousers."
+                  subtitle="Explore the menswear edit of coats, tailoring, knitwear and trousers."
                   products={menProducts}
                   initialGender="men"
                   showGenderToggle={false}
@@ -334,7 +343,7 @@ export default function App() {
                   id="women-grid"
                   eyebrow="Womenswear · Autumn / Winter 2026"
                   title="Women"
-                  subtitle="Sculpted double-face cashmere, razor-sharp atelier blazers, fluid wool trousers, and architectural evening columns."
+                  subtitle="Explore the womenswear edit of outerwear, tailoring and evening silhouettes."
                   products={womenProducts}
                   initialGender="women"
                   showGenderToggle={false}
@@ -400,24 +409,25 @@ export default function App() {
         {/* Interactive Overlays */}
         <SearchOverlay
           open={searchOpen}
-          onClose={() => setSearchOpen(false)}
+          onClose={closeSearch}
           onSelectProduct={(product) => setQuickViewState({ product })}
         />
 
         <CartDrawer
           open={cartOpen}
           items={cartItems}
-          onClose={() => setCartOpen(false)}
+          onClose={closeCart}
           onUpdateQty={handleUpdateQty}
           onRemove={handleRemoveItem}
           onClear={handleClearBag}
+          onRestore={handleRestoreItems}
           onContinueShopping={() => handleNavigate('new-arrivals')}
         />
 
         <QuickViewModal
           product={quickViewState.product}
           initialColor={quickViewState.color}
-          onClose={() => setQuickViewState({ product: null })}
+          onClose={closeQuickView}
           onAddToBag={handleAddToBag}
           onOpenSizeGuide={(key) => {
             setQuickViewState({ product: null });
@@ -425,7 +435,7 @@ export default function App() {
           }}
         />
 
-        <InfoModal modalKey={infoModal} onClose={() => setInfoModal(null)} />
+        <InfoModal modalKey={infoModal} onClose={closeInfo} />
 
         <ToastStack toasts={toasts} onDismiss={dismissToast} />
       </div>

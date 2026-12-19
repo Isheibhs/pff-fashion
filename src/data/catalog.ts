@@ -21,20 +21,20 @@ export const COLLECTIONS: CollectionMeta[] = [
       'Refined double-breasted tailoring, fluid ivory wool trousers, and disciplined outerwear engineered with precision drape and generous ease.',
     cta: 'Explore New Arrivals',
     image: '/images/col-new-arrivals.webp',
-    imageAlt: 'Model wearing a warm ivory structured double-breasted blazer and cream wide-leg trousers in natural studio light',
+    imageAlt: 'Model in an ivory blazer and wide-leg trousers against a sunlit wall',
     seasonTag: 'Edit 01 · 2026',
   },
   {
     slug: 'trending',
     index: '02',
-    eyebrow: 'Most Desired',
+    eyebrow: 'Selected Edit',
     title: 'Trending Now',
     subtitle: 'The defining pieces moving quietly through the season.',
     description:
       'Fluid gabardine outerwear, sculpted cashmere knits, and sharp monochrome tailoring in a curated concept edit.',
     cta: 'Shop Trending',
     image: '/images/col-trending.webp',
-    imageAlt: 'Male model walking past a modernist limestone column wearing a draped stone-beige gabardine trench coat',
+    imageAlt: 'Model in a stone-colored coat walking beside a stone column',
     seasonTag: 'Curated Selection',
   },
   {
@@ -44,10 +44,10 @@ export const COLLECTIONS: CollectionMeta[] = [
     title: 'Essential Collection',
     subtitle: 'Foundational garments crafted to outlast every calendar.',
     description:
-      'Heavyweight combed cotton poplin, knitwear, and muted mineral tones designed to layer effortlessly across seasons and occasions.',
+      'A wardrobe study of shirts, knitwear and muted mineral tones for layering across seasons.',
     cta: 'View Essentials',
     image: '/images/col-essentials.webp',
-    imageAlt: 'Still-life of folded ivory and oatmeal cashmere sweaters beside a white poplin shirt on a travertine plinth',
+    imageAlt: 'Folded light-colored knitwear and draped garments on a stone plinth',
     seasonTag: 'Core Archive',
   },
   {
@@ -60,7 +60,7 @@ export const COLLECTIONS: CollectionMeta[] = [
       'A disciplined study in shadow, weight, and line. Brushed double-face cashmere, structured melton overcoats, and tailored evening columns in deep carbon and espresso.',
     cta: 'Discover Seasonal',
     image: '/images/col-seasonal.webp',
-    imageAlt: 'Two models in dark structured wool and cashmere overcoats framed against matte charcoal architectural basalt stone',
+    imageAlt: 'Two models in dark coats against a charcoal stone wall',
     seasonTag: 'AW26 Campaign',
   },
 ];
@@ -76,7 +76,7 @@ export const PRODUCTS: Product[] = [
     category: 'Outerwear',
     collections: ['new-arrivals', 'seasonal', 'trending'],
     image: '/images/prod-w-coat.webp',
-    imageAlt: 'Women’s sculpted espresso-black double-faced cashmere belted wrap coat against charcoal basalt concrete',
+    imageAlt: 'Model in a dark belted wrap coat against a charcoal wall',
     colors: [
       { name: 'Espresso Black', hex: '#231E1B' },
       { name: 'Obsidian', hex: '#141413' },
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
     category: 'Outerwear',
     collections: ['new-arrivals', 'seasonal', 'trending'],
     image: '/images/prod-m-overcoat.webp',
-    imageAlt: 'Men’s belted obsidian black wool overcoat styled over a crisp white shirt and tie on a warm beige backdrop',
+    imageAlt: 'Model in a black belted overcoat and white shirt against a beige backdrop',
     colors: [
       { name: 'Carbon Black', hex: '#151514' },
       { name: 'Deep Charcoal', hex: '#3D3B38' },
@@ -130,7 +130,7 @@ export const PRODUCTS: Product[] = [
     category: 'Tailoring',
     collections: ['new-arrivals', 'essentials', 'trending'],
     image: '/images/prod-w-suit.webp',
-    imageAlt: 'Women’s minimalist matte black tailored blazer suit photographed on architectural concrete steps',
+    imageAlt: 'Model in a black suit seated on concrete steps',
     colors: [
       { name: 'Obsidian', hex: '#141413' },
       { name: 'Alabaster', hex: '#ECE7DC' },
@@ -156,7 +156,7 @@ export const PRODUCTS: Product[] = [
     category: 'Outerwear',
     collections: ['new-arrivals', 'essentials'],
     image: '/images/prod-m-blazer.webp',
-    imageAlt: 'Men’s structured dark espresso wool coat photographed beside classic white stone colonnade arches',
+    imageAlt: 'Model in a dark coat beside white stone arches',
     colors: [
       { name: 'Deep Espresso', hex: '#28221E' },
       { name: 'Obsidian', hex: '#181817' },
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     category: 'Outerwear',
     collections: ['trending', 'seasonal'],
     image: '/images/prod-m-trench.webp',
-    imageAlt: 'Editorial detail of men’s sand-beige gabardine trench coat worn over a black ribbed mock-neck knit',
+    imageAlt: 'Close view of a sand-colored trench coat over a black knit',
     colors: [
       { name: 'Desert Sand', hex: '#C8BBAA' },
       { name: 'Muted Khaki', hex: '#7D7665' },
@@ -207,14 +207,13 @@ export const PRODUCTS: Product[] = [
     category: 'Outerwear',
     collections: ['new-arrivals', 'trending', 'seasonal'],
     image: '/images/prod-w-trench.webp',
-    imageAlt: 'Women’s belted muted taupe trench coat layered over a black knit in twilight European city light',
+    imageAlt: 'Model in a taupe trench coat on a city street',
     colors: [
       { name: 'Muted Taupe', hex: '#948A79' },
       { name: 'Warm Sand', hex: '#CFC3B0' },
       { name: 'Obsidian', hex: '#161614' },
     ],
     sizes: ['XS', 'S', 'M', 'L'],
-    badge: 'Limited',
     isNew: true,
     isTrending: true,
     description:
@@ -234,7 +233,8 @@ export const PRODUCTS: Product[] = [
     category: 'Dresses',
     collections: ['seasonal', 'trending', 'new-arrivals'],
     image: '/images/prod-w-dress.webp',
-    imageAlt: 'Ivory silk column maxi dress layered beneath an obsidian double-breasted wool coat in a travertine gallery',
+    imageAlt: 'Model in a dark coat over an ivory garment in a stone gallery',
+    imageNote: 'Editorial styling shown. The coat partially covers the featured garment.',
     colors: [
       { name: 'Bone Ivory', hex: '#EAE5D9' },
       { name: 'Obsidian', hex: '#121211' },
@@ -259,7 +259,7 @@ export const PRODUCTS: Product[] = [
     category: 'Knitwear',
     collections: ['essentials', 'seasonal'],
     image: '/images/prod-m-knit.webp',
-    imageAlt: 'Folded stack of oatmeal ivory and sand ribbed cashmere crewneck sweaters resting on a travertine stone plinth',
+    imageAlt: 'Stack of folded cream knitwear on a stone plinth',
     colors: [
       { name: 'Oatmeal Ivory', hex: '#DFD7C8' },
       { name: 'Warm Sand', hex: '#C6B9A5' },
@@ -284,7 +284,7 @@ export const PRODUCTS: Product[] = [
     category: 'Tailoring',
     collections: ['essentials', 'new-arrivals'],
     image: '/images/prod-w-knit.webp',
-    imageAlt: 'Women’s warm ivory structured double-breasted wool blazer against a sunlit plaster wall',
+    imageAlt: 'Model in an ivory double-breasted blazer against a sunlit wall',
     colors: [
       { name: 'Warm Ivory', hex: '#F1EDE4' },
       { name: 'Warm Stone', hex: '#C7BCB0' },
@@ -310,7 +310,8 @@ export const PRODUCTS: Product[] = [
     category: 'Trousers',
     collections: ['essentials', 'new-arrivals'],
     image: '/images/prod-w-trouser.webp',
-    imageAlt: 'Tailored taupe and obsidian pleated wide-leg wool trousers displayed on a travertine stone plinth',
+    imageAlt: 'Light and dark garments draped over a stone plinth',
+    imageNote: 'Editorial still life. Garments are shown draped over a plinth.',
     colors: [
       { name: 'Warm Taupe', hex: '#9D9384' },
       { name: 'Obsidian', hex: '#151513' },
@@ -335,7 +336,7 @@ export const PRODUCTS: Product[] = [
     category: 'Tailoring',
     collections: ['essentials', 'seasonal'],
     image: '/images/prod-m-trouser.webp',
-    imageAlt: 'Men’s architectural charcoal double-breasted wool overcoat with raised collar against dark basalt concrete',
+    imageAlt: 'Model in a charcoal overcoat with a raised collar against a dark wall',
     colors: [
       { name: 'Deep Charcoal', hex: '#3D3B38' },
       { name: 'Obsidian', hex: '#141413' },
@@ -360,7 +361,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shirts',
     collections: ['essentials', 'new-arrivals'],
     image: '/images/prod-m-shirt.webp',
-    imageAlt: 'Crisp white organic cotton poplin shirt draped over a sculpted travertine stone plinth',
+    imageAlt: 'White shirt and dark garments draped over a stone plinth',
     colors: [
       { name: 'Paper White', hex: '#F6F4EE' },
       { name: 'Obsidian', hex: '#171716' },

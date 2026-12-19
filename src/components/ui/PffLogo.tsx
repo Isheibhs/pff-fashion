@@ -9,9 +9,9 @@ export function PffLogo({
   showSubtitle = false,
   className = '',
 }: PffLogoProps) {
-  const ink = tone === 'light' ? 'text-[#F8F6F1]' : 'text-[#111110]';
-  const sub = tone === 'light' ? 'text-[#F8F6F1]/70' : 'text-[#625E57]';
-  const stroke = tone === 'light' ? '#F8F6F1' : '#111110';
+  const ink = tone === 'light' ? 'text-ivory' : 'text-ink';
+  const sub = tone === 'light' ? 'text-ivory/70' : 'text-muted';
+  const stroke = 'currentColor';
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${ink} ${className}`}>
@@ -38,7 +38,7 @@ export function PffLogo({
           PFF
         </span>
         {showSubtitle && (
-          <span className={`text-[8px] uppercase tracking-[0.42em] mt-1 ${sub}`}>
+          <span className={`text-[11px] mt-1 ${sub}`}>
             Fashion
           </span>
         )}
